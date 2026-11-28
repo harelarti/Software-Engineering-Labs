@@ -1,0 +1,4 @@
+SELECT *
+FROM Orders
+WHERE OrderDate BETWEEN '2024-01-01' AND '2024-02-28'
+ORDER BY OrderDate;

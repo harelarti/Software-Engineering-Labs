@@ -1,14 +1,25 @@
-# Software Engineering Labs
+# Software Engineering - Lab 5
 
-Course labs by Harel Timor and Guy Blumenfeld (see [SUBMITTERS.md](SUBMITTERS.md)).
-Each lab lives on its own branch, with the project at the root of that branch.
+MySQL: a small inventory and purchasing database (products, suppliers, customers,
+orders) and the 17 homework queries. [REPORT.md](REPORT.md) (Hebrew) has the
+schema, every query with its result, and the tester output.
 
-| Lab | Branch | Topic |
-|-----|--------|-------|
-| 1 | [`lab1`](https://github.com/harelarti/Software-Engineering-Labs/tree/lab1) | Console credential validation and sorted user output |
-| 2 | [`lab2`](https://github.com/harelarti/Software-Engineering-Labs/tree/lab2) | JavaFX login window reusing Lab 1's `User` |
-| 3 | [`lab3`](https://github.com/harelarti/Software-Engineering-Labs/tree/lab3) | Threads: login lockout after n failures for t seconds |
-| 4 | [`lab4`](https://github.com/harelarti/Software-Engineering-Labs/tree/lab4) | Acceptance tests for the project's login (use case + test table, no code) |
+| File | What it does |
+|------|--------------|
+| `init.sql` | Creates the four tables with primary and foreign keys and inserts the data |
+| `q01_solution.sql` … `q17_solution.sql` | One query per question |
 
-To work on a lab, check out its branch (`git switch lab3`) and open the repository
-root in IntelliJ IDEA as a Maven project. Each branch's README has the run steps.
+## Run
+
+Each file runs as is in MySQL Workbench: run `init.sql` on an empty schema,
+then any `qXX_solution.sql`.
+
+To check the submission, zip the 18 `.sql` files flat (no folder inside) as
+`329096721_331823377.zip`:
+
+```sh
+zip -j 329096721_331823377.zip init.sql q*_solution.sql
+```
+
+Then open `MySQLTester.jar`, connect to the server (the tester creates the
+schema itself) and drop the zip on the window. All 21 checks pass.
