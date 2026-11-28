@@ -219,3 +219,31 @@ External Hard Drive, Keyboard, Laptop, Monitor, Printer (מ־Tech Supplies Ltd �
 21  Query 17                                      PASS
 Passed: 21/21 (Grade: 100.00). IDs: 329096721, 331823377
 ```
+
+<div dir="rtl">
+
+## צילומי מסך
+
+ההרצה נעשתה ב־Windows מול שרת MySQL 8.4.9 חדש שהוקם למעבדה (שירות `MySQL84`, פורט 3306).
+
+(א) טופס ההתחברות של הטסטר מלא, הסיסמה מוסתרת:
+
+![tester login](screenshots/a-tester-login.png)
+
+(ב) התחברות מוצלחת – "Logged in and ready to test":
+
+![tester connected](screenshots/b-tester-connected.png)
+
+(ג) תוצאות הטסטר אחרי גרירת ה־zip, בראש הטבלה:
+
+![tester results top](screenshots/c-tester-results-top.png)
+
+(ד) תחתית הטבלה – כל 21 הבדיקות עברו, `Passed: 21/21 (Grade: 100.00). IDs: 329096721, 331823377`:
+
+![tester results bottom](screenshots/d-tester-results-bottom.png)
+
+(ה) MySQL Workbench מחובר לשרת: ארבע הטבלאות של `lab5` ותוצאת שאילתה 15:
+
+![workbench](screenshots/e-workbench-tables.png)
+
+</div>
