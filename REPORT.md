@@ -54,8 +54,9 @@ java -jar SimpleChatClient.jar <IP of the server>
 
 ![לקוח על Windows](screenshots/3-two-computers-client-windows.png)
 
-<!-- TODO: phone photo of the two computers -->
-**צילום מהטלפון של שני המחשבים:** _(להוסיף)_
+**צילום מהטלפון של שני המחשבים:** למעלה מחשב ה־Windows עם הלקוח, למטה ה־Mac עם השרת ב־IntelliJ.
+
+![צילום מהטלפון](screenshots/3-two-computers-phone.jpg)
 
 ## משימה 2 – הפקודה send
 
