@@ -42,10 +42,20 @@ java -jar SimpleChatServer.jar
 java -jar SimpleChatClient.jar <IP of the server>
 ```
 
-שני המחשבים מחוברים לאותה נקודת גישה (hotspot של טלפון), כי רשת ה־Wi-Fi בקמפוס חוסמת את החיבור.
+שני המחשבים מחוברים לאותה רשת (בבית; בקמפוס צריך hotspot של טלפון, כי רשת ה־Wi-Fi שם חוסמת את החיבור).
+
+השרת רץ מ־IntelliJ על ה־Mac (`192.168.1.140`), והלקוח רץ מה־jar על מחשב Windows (`192.168.1.181`) באותה רשת. הלקוח שלח הודעה ואת הפקודה `send`.
+
+**צד השרת (Mac):** השרת מדפיס את החיבור מ־`192.168.1.181` ואת שתי ההודעות.
+
+![שרת על ה־Mac](screenshots/3-two-computers-server-mac.png)
+
+**צד הלקוח (Windows):** בירוק השורות שנשלחו, ואחריהן מה שהשרת החזיר.
+
+![לקוח על Windows](screenshots/3-two-computers-client-windows.png)
 
 <!-- TODO: phone photo of the two computers -->
-**צילום מהטלפון של הרצה על שני מחשבים:** _(להוסיף)_
+**צילום מהטלפון של שני המחשבים:** _(להוסיף)_
 
 ## משימה 2 – הפקודה send
 
