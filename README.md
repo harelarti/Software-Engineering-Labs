@@ -10,6 +10,7 @@ Each lab lives on its own branch, with the project at the root of that branch.
 | 3 | [`lab3`](https://github.com/harelarti/Software-Engineering-Labs/tree/lab3) | Threads: login lockout after n failures for t seconds |
 | 4 | [`lab4`](https://github.com/harelarti/Software-Engineering-Labs/tree/lab4) | Acceptance tests for the project's login (use case + test table, no code) |
 | 5 | [`lab5`](https://github.com/harelarti/Software-Engineering-Labs/tree/lab5) | MySQL: inventory schema with foreign keys and 17 queries |
+| 6 | [`lab6`](https://github.com/harelarti/Software-Engineering-Labs/tree/lab6) | OCSF client-server chat: echo server, console client, `send` command, two-computer run |
 
 To work on a lab, check out its branch (`git switch lab3`) and open the repository
 root in IntelliJ IDEA as a Maven project. Each branch's README has the run steps.
