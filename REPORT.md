@@ -17,7 +17,7 @@
 | `ChatIF` | ממשק עם מתודה אחת, `display`, כדי ש־`ChatClient` לא יהיה תלוי בסוג ממשק המשתמש. |
 | `ChatClient` | יורש מ־`AbstractClient`. מממש את `handleMessageFromServer` (מציג את ההודעה דרך `ChatIF`) ואת `handleMessageFromClientUI`, ששולחת את השורה לשרת. כאן נוספה הפקודה `send`. |
 | `ClientConsole` | ממשק המשתמש של הלקוח: מממש את `ChatIF`, קורא שורות מהמקלדת ומעביר אותן ל־`ChatClient`. ה־`main` מקבל host ו־port (ברירת מחדל `localhost` ו־3000). |
-| `EchoServer` | יורש מ־`AbstractServer`. `handleMessageFromClient` מדפיס את ההודעה ושולח אותה בחזרה לכל הלקוחות (`sendToAllClients`). דורס גם את `serverStarted`, `serverStopped` ו־`clientConnected` כדי להדפיס הודעות. ה־`main` מקבל port (ברירת מחדל 3000) וקורא ל־`listen`. |
+| `EchoServer` | יורש מ־`AbstractServer`. `handleMessageFromClient` מדפיס את ההודעה ושולח אותה בחזרה לכל הלקוחות (`sendToAllClients`). דורס גם את `serverStarted`, `serverStopped` ו־`clientConnected` כדי להדפיס הודעות. דורס גם את `listeningException`: ב־OCSF חוט ההאזנה מת בכל `IOException`, למשל כשבדיקת port (`Test-NetConnection`) מתחברת ומתנתקת בלי לשלוח כלום, ואז השרת מפסיק לקבל לקוחות בשקט. ה־hook מדפיס את השגיאה ומתחיל להאזין מחדש. ה־`main` מקבל port (ברירת מחדל 3000) וקורא ל־`listen`. |
 
 שלוש מחלקות ה־OCSF נשארו כפי שהן, כמו שנדרש; כל ההתאמה לאפליקציה נעשית בתתי־מחלקות שדורסות slot ו־hooks.
 
