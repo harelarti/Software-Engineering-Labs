@@ -1,14 +1,42 @@
-# Software Engineering Labs
+# Software Engineering - Lab 6
 
-Course labs by Harel Timor and Guy Blumenfeld (see [SUBMITTERS.md](SUBMITTERS.md)).
-Each lab lives on its own branch, with the project at the root of that branch.
+SimpleChat on top of OCSF (Object Client-Server Framework): an echo server and a
+console client. [REPORT.md](REPORT.md) (Hebrew) has the class explanations and screenshots.
 
-| Lab | Branch | Topic |
-|-----|--------|-------|
-| 1 | [`lab1`](https://github.com/harelarti/Software-Engineering-Labs/tree/lab1) | Console credential validation and sorted user output |
-| 2 | [`lab2`](https://github.com/harelarti/Software-Engineering-Labs/tree/lab2) | JavaFX login window reusing Lab 1's `User` |
-| 3 | [`lab3`](https://github.com/harelarti/Software-Engineering-Labs/tree/lab3) | Threads: login lockout after n failures for t seconds |
-| 4 | [`lab4`](https://github.com/harelarti/Software-Engineering-Labs/tree/lab4) | Acceptance tests for the project's login (use case + test table, no code) |
+| Package | Classes |
+|---------|---------|
+| `ocsf.client`, `ocsf.server` | The OCSF framework, unchanged (only line endings converted) |
+| `common` | `ChatIF`, the display interface |
+| `client` | `ChatClient` (extends `AbstractClient`), `ClientConsole` (keyboard UI, `main`) |
+| `server` | `EchoServer` (extends `AbstractServer`, `main`) |
 
-To work on a lab, check out its branch (`git switch lab3`) and open the repository
-root in IntelliJ IDEA as a Maven project. Each branch's README has the run steps.
+Typing `send` in the client sends our last names, IDs and address to the server
+instead of the text.
+
+## Run
+
+In IntelliJ: open `EchoServer` and run its `main` (green gutter arrow), then the same
+for `ClientConsole`, and type into the client's Run console.
+
+From a terminal, with the prebuilt jars:
+
+```sh
+java -jar jars/SimpleChatServer.jar [port]          # default port 3000
+java -jar jars/SimpleChatClient.jar [host] [port]   # default localhost 3000
+```
+
+`mvn package` rebuilds them as `target/lab6-1.0-server.jar` and `target/lab6-1.0-client.jar`.
+
+## Two computers
+
+Start the server on one machine and pass its IPv4 address to the client on the other
+(`ipconfig` on Windows, `ipconfig getifaddr en0` on macOS):
+
+```sh
+java -jar jars/SimpleChatClient.jar 192.168.1.140
+```
+
+Both machines must be on the same network (a phone hotspot works; the campus Wi-Fi
+blocks it), and the firewall must allow incoming connections on the port. Through
+ngrok: run `ngrok tcp 3000` on the server machine and pass the host and port it prints
+to the client.
