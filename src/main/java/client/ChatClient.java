@@ -28,6 +28,12 @@ public class ChatClient extends AbstractClient
    */
   ChatIF clientUI; 
 
+  /**
+   * Our personal details (last name, ID, address), sent by the 'send' command.
+   */
+  public static final String DETAILS =
+      "Timor, 329096721, Haifa, Israel | Blumenfeld, 331823377, Haifa, Israel";
+
   
   //Constructors ****************************************************
   
@@ -69,7 +75,11 @@ public class ChatClient extends AbstractClient
   {
     try
     {
-    	sendToServer(message);
+      // Lab 6 task 2: the 'send' command sends our details instead of the text.
+      if (message.trim().equalsIgnoreCase("send"))
+        sendToServer("Details: " + DETAILS);
+      else
+        sendToServer(message);
     }
     catch(IOException e)
     {
