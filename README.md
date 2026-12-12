@@ -1,42 +1,42 @@
-# Software Engineering - Lab 6
+# Software Engineering - Lab 7
 
-SimpleChat on top of OCSF (Object Client-Server Framework): an echo server and a
-console client. [REPORT.md](REPORT.md) (Hebrew) has the class explanations and screenshots.
+Two-player tic-tac-toe using OCSF, JavaFX and greenrobot EventBus.
+[REPORT.md](REPORT.md) contains the Hebrew implementation and run instructions.
 
 | Package | Classes |
 |---------|---------|
-| `ocsf.client`, `ocsf.server` | The OCSF framework, unchanged (only line endings converted) |
-| `common` | `ChatIF`, the display interface |
-| `client` | `ChatClient` (extends `AbstractClient`), `ClientConsole` (keyboard UI, `main`) |
-| `server` | `EchoServer` (extends `AbstractServer`, `main`) |
-
-Typing `send` in the client sends our last names, IDs and address to the server
-instead of the text.
+| `ocsf.client`, `ocsf.server` | OCSF framework from Lab 6 |
+| `common` | `State` is a personalized board snapshot |
+| `server` | `GameServer` manages connections, `Game` checks turns and results |
+| `client` | `Launcher` starts `GameApp`, which subscribes to `GameClient` updates |
 
 ## Run
 
-In IntelliJ: open `EchoServer` and run its `main` (green gutter arrow), then the same
-for `ClientConsole`, and type into the client's Run console.
-
-From a terminal, with the prebuilt jars:
+Use JDK 21. The bundled client includes JavaFX for Apple Silicon macOS,
+Windows x64 and Linux x64. From the project root, start the server once
+and the client twice in separate terminals.
 
 ```sh
-java -jar jars/SimpleChatServer.jar [port]          # default port 3000
-java -jar jars/SimpleChatClient.jar [host] [port]   # default localhost 3000
+java -jar jars/GameServer.jar
+java -jar jars/GameClient.jar
 ```
 
-`mvn package` rebuilds them as `target/lab6-1.0-server.jar` and `target/lab6-1.0-client.jar`.
+Click Connect in each window using localhost and port 3000. The first player
+waits for the second. Marks and the opening turn are randomized independently.
+Click an empty square on your turn. To play again, one player disconnects and
+reconnects. An optional server port argument overrides 3000.
 
 ## Two computers
 
-Start the server on one machine and pass its IPv4 address to the client on the other
-(`ipconfig` on Windows, `ipconfig getifaddr en0` on macOS):
+Use a trusted local network or personal hotspot. Run the server and one client
+on the first computer. Run the other client on the second computer and enter
+the first computer's LAN IPv4 address instead of localhost. Find it with
+`ipconfig getifaddr en0` on macOS Wi-Fi or `ipconfig` on Windows.
+Allow incoming TCP on the server port for that private network.
 
-```sh
-java -jar jars/SimpleChatClient.jar 192.168.1.140
-```
+## Build
 
-Both machines must be on the same network (a phone hotspot works; the campus Wi-Fi
-blocks it), and the firewall must allow incoming connections on the port. Through
-ngrok: run `ngrok tcp 3000` on the server machine and pass the host and port it prints
-to the client.
+Open pom.xml in IntelliJ with JDK 21. Run `server.GameServer` and then
+`client.Launcher` twice (enable Allow multiple instances for the launcher).
+Alternatively, `mvn clean package` runs the tests and creates
+`target/lab7-1.0-server.jar` and `target/lab7-1.0-client.jar`.
