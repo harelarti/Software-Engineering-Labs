@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="12" prefWidth="320" prefHeight="240"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.openjfx.calculator.CalculatorController">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+    <TextField fx:id="first" promptText="first number"/>
+    <TextField fx:id="second" promptText="second number"/>
+    <HBox alignment="CENTER" spacing="8">
+        <Button fx:id="add" text="+" prefWidth="45" onAction="#onAdd"/>
+        <Button fx:id="subtract" text="-" prefWidth="45" onAction="#onSubtract"/>
+        <Button fx:id="multiply" text="*" prefWidth="45" onAction="#onMultiply"/>
+        <Button fx:id="divide" text="/" prefWidth="45" onAction="#onDivide"/>
+        <Button fx:id="clear" text="C" prefWidth="45" onAction="#onClear"/>
+    </HBox>
+    <Label fx:id="result" style="-fx-font-size: 20;"/>
+</VBox>
