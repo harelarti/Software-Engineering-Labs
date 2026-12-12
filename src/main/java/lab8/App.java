@@ -35,7 +35,7 @@ public class App {
         } catch (Exception e) {
             Throwable cause = e;
             while (cause.getCause() != null) cause = cause.getCause();
-            System.err.println("An error occurred, changes have been rolled back: " + cause.getMessage());
+            System.err.println("Unable to complete the course report: " + cause.getMessage());
             e.printStackTrace();
             System.exit(1);
         }
@@ -84,12 +84,18 @@ public class App {
 
     /**
      * Saves 3 lecturers, 4 courses, 8 students and 12 classes in one transaction.
-     * hbm2ddl.auto=create recreates the tables on every start, so repeated runs do not
-     * duplicate the data.
+     * Only populate an empty database. Later runs report the data already stored.
      */
     static void seed(Session session) {
         Transaction tx = session.beginTransaction();
         try {
+            for (Class<?> entity : List.of(Lecturer.class, Course.class, Student.class, CourseClass.class)) {
+                if (!session.createQuery("from " + entity.getSimpleName(), entity)
+                        .setMaxResults(1).list().isEmpty()) {
+                    tx.commit();
+                    return;
+                }
+            }
             Lecturer cohen = new Lecturer("Dana", "Cohen", "Software Engineering", "dana.cohen@uni.ac.il");
             Lecturer levi = new Lecturer("Avi", "Levi", "Databases", "avi.levi@uni.ac.il");
             Lecturer mizrahi = new Lecturer("Noa", "Mizrahi", "Algorithms", "noa.mizrahi@uni.ac.il");

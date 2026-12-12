@@ -11,19 +11,21 @@ import org.junit.Test;
 /** Runs the real seed and report against an in-memory H2 database in MySQL mode. */
 public class AppTest {
 
-    private static Properties h2() {
+    private final String dbName = java.util.UUID.randomUUID().toString();
+
+    private Properties h2() {
         Properties p = new Properties();
         p.setProperty("hibernate.dialect", "org.hibernate.dialect.H2Dialect");
         p.setProperty("hibernate.connection.driver_class", "org.h2.Driver");
         // DB_CLOSE_DELAY keeps the database between factories, like a real server between runs.
-        p.setProperty("hibernate.connection.url", "jdbc:h2:mem:lab8;MODE=MySQL;DB_CLOSE_DELAY=-1");
+        p.setProperty("hibernate.connection.url", "jdbc:h2:mem:" + dbName + ";MODE=MySQL;DB_CLOSE_DELAY=-1");
         p.setProperty("hibernate.connection.username", "sa");
         p.setProperty("hibernate.connection.password", "");
         return p;
     }
 
     /** One full program run: seed, then read back in a clean persistence context. */
-    private static void run(Check check) {
+    private void run(Check check) {
         try (SessionFactory factory = App.buildSessionFactory(h2());
              Session session = factory.openSession()) {
             App.seed(session);
@@ -59,8 +61,13 @@ public class AppTest {
 
     @Test
     public void repeatedRunsDoNotDuplicateData() {
-        run(session -> { });
         run(session -> {
+            session.beginTransaction();
+            session.createQuery("update Course set credits = 6 where code = 20331").executeUpdate();
+            session.getTransaction().commit();
+        });
+        run(session -> {
+            assertEquals(6, App.getAll(session, Course.class).get(0).getCredits());
             assertEquals(8, App.getAll(session, Student.class).size());
             assertEquals(12, App.getAll(session, CourseClass.class).size());
         });

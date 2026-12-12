@@ -21,8 +21,8 @@ each course, and the lecturers with their number of courses.
 
 The defaults are in `src/main/resources/hibernate.properties`: MySQL on
 `localhost:3306`, database `myFirstDataBase` (created if missing), user `root`.
-`hbm2ddl.auto=create` drops and recreates the tables on every run, so running
-the program again never duplicates data. Override the connection with
+`hbm2ddl.auto=update` creates missing tables. Use a dedicated, empty schema for the demo.
+If any entity table contains rows, the program skips seeding and reports the stored data. Override the connection with
 environment variables:
 
 | Variable | Default |
