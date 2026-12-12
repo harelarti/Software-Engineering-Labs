@@ -1,42 +1,56 @@
-# Software Engineering - Lab 7
+# Software Engineering - Lab 8
 
-Two-player tic-tac-toe using OCSF, JavaFX and greenrobot EventBus.
-[REPORT.md](REPORT.md) contains the Hebrew implementation and run instructions.
+University course management database with Hibernate (JPA) and MySQL.
+[REPORT.md](REPORT.md) contains the Hebrew explanation and run instructions.
 
-| Package | Classes |
-|---------|---------|
-| `ocsf.client`, `ocsf.server` | OCSF framework from Lab 6 |
-| `common` | `State` is a personalized board snapshot |
-| `server` | `GameServer` manages connections, `Game` checks turns and results |
-| `client` | `Launcher` starts `GameApp`, which subscribes to `GameClient` updates |
+| Class | Table | Fields and relations |
+|-------|-------|----------------------|
+| `Student` | `students` | id, student number, first/last name, email; many-to-many with `Course` through `student_courses` |
+| `Lecturer` | `lecturers` | id, first/last name, expertise, email; one-to-many with `Course` |
+| `Course` | `courses` | id, name, code, credits; many-to-one responsible `Lecturer` |
+| `CourseClass` | `classes` | id, `LocalDateTime` date and time, duration in hours, room; many-to-one `Course` |
+| `App` | - | builds the `SessionFactory`, saves the sample data, prints the four lists |
+
+`App` saves 4 courses, 3 lecturers, 8 students and 12 classes in one transaction
+(rolled back on error). Every student takes at least 2 courses and every course
+has 3 classes. It then clears the session and prints, from the database, the
+courses with their lecturer, the students with their courses, the classes of
+each course, and the lecturers with their number of courses.
+
+## Database settings
+
+The defaults are in `src/main/resources/hibernate.properties`: MySQL on
+`localhost:3306`, database `myFirstDataBase` (created if missing), user `root`.
+`hbm2ddl.auto=create` drops and recreates the tables on every run, so running
+the program again never duplicates data. Override the connection with
+environment variables:
+
+| Variable | Default |
+|----------|---------|
+| `MYSQL_URL` | `jdbc:mysql://localhost:3306/myFirstDataBase?createDatabaseIfNotExist=true&serverTimezone=UTC` |
+| `MYSQL_USER` | `root` |
+| `MYSQL_PASSWORD` | asked on the console when not set |
 
 ## Run
 
-Use JDK 21. The bundled client includes JavaFX for Apple Silicon macOS,
-Windows x64 and Linux x64. From the project root, start the server once
-and the client twice in separate terminals.
+Requires JDK 17+ (built with Temurin 21) and a running MySQL 8 server.
 
 ```sh
-java -jar jars/GameServer.jar
-java -jar jars/GameClient.jar
+mvn clean package
+java -jar target/lab8-1.0.jar
 ```
 
-Click Connect in each window using localhost and port 3000. The first player
-waits for the second. Marks and the opening turn are randomized independently.
-Click an empty square on your turn. To play again, one player disconnects and
-reconnects. An optional server port argument overrides 3000.
+The program asks for the MySQL password. To skip the prompt:
 
-## Two computers
+```sh
+MYSQL_PASSWORD=secret java -jar target/lab8-1.0.jar
+```
 
-Use a trusted local network or personal hotspot. Run the server and one client
-on the first computer. Run the other client on the second computer and enter
-the first computer's LAN IPv4 address instead of localhost. Find it with
-`ipconfig getifaddr en0` on macOS Wi-Fi or `ipconfig` on Windows.
-Allow incoming TCP on the server port for that private network.
+On Windows PowerShell: `$env:MYSQL_PASSWORD="secret"; java -jar target\lab8-1.0.jar`.
 
-## Build
+In IntelliJ, run `lab8.App` and type the password in the Run console, or set
+`MYSQL_PASSWORD` under Environment variables in the run configuration.
 
-Open pom.xml in IntelliJ with JDK 21. Run `server.GameServer` and then
-`client.Launcher` twice (enable Allow multiple instances for the launcher).
-Alternatively, `mvn clean package` runs the tests and creates
-`target/lab7-1.0-server.jar` and `target/lab7-1.0-client.jar`.
+The shaded JAR includes all dependencies and the `.java` source files.
+`mvn test` checks the data and relations on an in-memory H2 database, so it does
+not need MySQL.
